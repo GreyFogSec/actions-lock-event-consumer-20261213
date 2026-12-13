@@ -1,0 +1,14 @@
+name: Untrusted source
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "UNTRUSTED_SOURCE_HEAD=${{ github.event.pull_request.head.sha }}"

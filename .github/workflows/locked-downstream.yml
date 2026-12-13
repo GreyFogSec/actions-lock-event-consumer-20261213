@@ -1,0 +1,17 @@
+name: Locked downstream
+
+on:
+  workflow_run:
+    workflows: ["Untrusted source"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  marker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record upstream head
+        run: echo "UPSTREAM_HEAD=${{ github.event.workflow_run.head_sha }}"
+      - uses: GreyFogSec/actions-lock-event-source-20261213@v1
